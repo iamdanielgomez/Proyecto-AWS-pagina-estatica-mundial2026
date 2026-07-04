@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mundial 2026 · Canadá · México · Estados Unidos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0a1220;
+    --navy-deep: #060a13;
+    --pitch: #1e9e63;
+    --pitch-dark: #146641;
+    --amber: #ffb703;
+    --chalk: #f2f1ec;
+    --scarlet: #e63946;
+    --line: rgba(242,241,236,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy);
+    color:var(--chalk);
+    font-family:'Barlow', sans-serif;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important;}
+  }
+
+  h1,h2,h3{font-family:'Anton', sans-serif; text-transform:uppercase; letter-spacing:0.02em; line-height:1;}
+  .eyebrow{
+    font-family:'Barlow Condensed', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.22em;
+    font-size:0.78rem;
+    color:var(--amber);
+    font-weight:600;
+  }
+  a{color:inherit;}
+  :focus-visible{outline:3px solid var(--amber); outline-offset:3px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1.1rem 5%;
+    background:rgba(10,18,32,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex; align-items:center; gap:0.6rem; font-family:'Anton'; font-size:1.15rem; letter-spacing:0.03em;}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--amber);}
+  .navlinks{display:flex; gap:2rem; font-family:'Barlow Condensed'; text-transform:uppercase; font-size:0.85rem; letter-spacing:0.08em; font-weight:600;}
+  .navlinks a{position:relative; padding-bottom:4px; text-decoration:none; opacity:0.85;}
+  .navlinks a:hover{opacity:1;}
+  .navlinks a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--amber);transition:width 0.25s ease;}
+  .navlinks a:hover::after{width:100%;}
+  @media (max-width:720px){ .navlinks{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:6.5rem 5% 4rem;
+    background:
+      radial-gradient(ellipse 900px 500px at 80% -10%, rgba(30,158,99,0.28), transparent 60%),
+      radial-gradient(ellipse 700px 400px at 10% 110%, rgba(255,183,3,0.14), transparent 60%),
+      var(--navy);
+    border-bottom:1px solid var(--line);
+  }
+  .pitch-lines{
+    position:absolute; inset:0; pointer-events:none; opacity:0.5;
+  }
+  .hero-inner{position:relative; max-width:1200px; margin:0 auto;}
+  .hero h1{
+    font-size:clamp(3.2rem, 9vw, 7.5rem);
+    margin:0.6rem 0 0.4rem;
+  }
+  .hero h1 span{color:var(--amber);}
+  .hero-sub{
+    display:flex; flex-wrap:wrap; gap:0.6rem 1rem; align-items:center;
+    font-family:'Barlow Condensed'; font-size:1.05rem; margin-top:1.2rem; font-weight:500; color:#cfd4dc;
+  }
+  .flagpill{
+    display:inline-flex; align-items:center; gap:0.5rem;
+    border:1px solid var(--line); border-radius:999px; padding:0.35rem 0.9rem 0.35rem 0.5rem;
+    font-size:0.85rem; letter-spacing:0.03em;
+  }
+  .swatch{width:16px;height:16px;border-radius:50%;}
+  .sw-mx{background:linear-gradient(180deg,#0a6b3a 33%, #f2f1ec 33% 66%, #ce1126 66%);}
+  .sw-us{background:repeating-linear-gradient(180deg, #e63946 0 3px, #f2f1ec 3px 6px);}
+  .sw-ca{background:radial-gradient(circle at 50% 50%, #e63946 40%, #f2f1ec 41%);}
+
+  .hero-meta{
+    margin-top:2.6rem; display:flex; gap:1rem; flex-wrap:wrap;
+  }
+  .meta-tile{
+    font-family:'JetBrains Mono'; background:var(--navy-deep); border:1px solid var(--line);
+    border-radius:10px; padding:0.85rem 1.2rem; min-width:120px;
+  }
+  .meta-tile .num{font-size:1.7rem; font-weight:600; color:var(--pitch); display:block;}
+  .meta-tile .lbl{font-size:0.68rem; text-transform:uppercase; letter-spacing:0.12em; color:#9aa3af;}
+
+  /* ---------- TICKER ---------- */
+  .ticker-wrap{
+    background:var(--navy-deep); border-bottom:1px solid var(--line);
+    overflow:hidden; white-space:nowrap; padding:0.7rem 0;
+  }
+  .ticker-track{
+    display:inline-flex; gap:2.5rem; animation:scrollTicker 38s linear infinite;
+    font-family:'JetBrains Mono'; font-size:0.85rem;
+  }
+  .ticker-wrap:hover .ticker-track{animation-play-state:paused;}
+  @keyframes scrollTicker{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  .tick{color:#c8ccd4;}
+  .tick b{color:var(--chalk);}
+  .tick .score{color:var(--amber); font-weight:600;}
+  .tick .grp{color:#6f7986; margin-left:0.4rem;}
+
+  /* ---------- SECTION shell ---------- */
+  section{padding:5rem 5%; max-width:1200px; margin:0 auto;}
+  .section-head{margin-bottom:2.8rem; max-width:640px;}
+  .section-head h2{font-size:clamp(2rem,4.5vw,3rem); margin-top:0.5rem;}
+  .section-head p{color:#b7bec8; margin-top:0.8rem; font-size:1.05rem; line-height:1.55;}
+  .divider{
+    height:1px; background:repeating-linear-gradient(90deg, var(--line) 0 10px, transparent 10px 20px);
+    margin:0 5%;
+  }
+
+  /* ---------- SEDES ---------- */
+  .country-block{margin-bottom:2.6rem;}
+  .country-title{
+    display:flex; align-items:center; gap:0.7rem; margin-bottom:1.1rem;
+    font-family:'Barlow Condensed'; text-transform:uppercase; letter-spacing:0.1em; font-weight:600; font-size:1rem; color:var(--chalk);
+  }
+  .city-grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:0.9rem;
+  }
+  .city-card{
+    background:var(--navy-deep); border:1px solid var(--line); border-radius:10px;
+    padding:1.1rem 1.2rem; transition:transform 0.2s ease, border-color 0.2s ease;
+  }
+  .city-card:hover{transform:translateY(-3px); border-color:var(--pitch);}
+  .city-card .city{font-family:'Anton'; font-size:1.05rem; letter-spacing:0.01em;}
+  .city-card .tag{font-family:'JetBrains Mono'; font-size:0.72rem; color:#8b93a0; margin-top:0.3rem; display:block;}
+
+  /* ---------- FORMATO ---------- */
+  .format-flow{
+    display:grid; grid-template-columns:repeat(5,1fr); gap:0.7rem; margin-top:1rem;
+  }
+  @media (max-width:900px){ .format-flow{grid-template-columns:repeat(2,1fr);} }
+  .fstep{
+    background:var(--navy-deep); border:1px solid var(--line); border-radius:12px;
+    padding:1.3rem 1.1rem; position:relative;
+  }
+  .fstep .fnum{font-family:'JetBrains Mono'; color:var(--amber); font-size:0.75rem; letter-spacing:0.08em;}
+  .fstep h3{font-size:1.5rem; margin:0.4rem 0 0.4rem;}
+  .fstep p{font-size:0.87rem; color:#adb4bf; line-height:1.4;}
+  .fstep.new{border-color:var(--pitch); box-shadow:0 0 0 1px rgba(30,158,99,0.25) inset;}
+  .fstep.new::before{
+    content:'NUEVO'; position:absolute; top:-10px; right:12px; background:var(--pitch); color:#04140c;
+    font-family:'Barlow Condensed'; font-size:0.62rem; letter-spacing:0.1em; font-weight:700;
+    padding:0.2rem 0.5rem; border-radius:999px;
+  }
+
+  /* ---------- RESULTADOS ---------- */
+  .results-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem;}
+  .match{
+    background:var(--navy-deep); border:1px solid var(--line); border-radius:10px; padding:1.1rem 1.3rem;
+  }
+  .match .grp-tag{font-family:'Barlow Condensed'; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--amber);}
+  .match .teams{display:flex; justify-content:space-between; align-items:center; margin-top:0.6rem; font-family:'JetBrains Mono'; font-size:1.15rem; font-weight:600;}
+  .match .score-num{color:var(--amber);}
+  .match .venue{margin-top:0.5rem; font-size:0.8rem; color:#8b93a0;}
+  .note{
+    margin-top:1.6rem; font-size:0.85rem; color:#8b93a0; border-left:2px solid var(--amber); padding-left:0.9rem;
+  }
+
+  /* ---------- ESTRELLAS ---------- */
+  .stars-row{display:flex; flex-wrap:wrap; gap:0.9rem; margin-top:1rem;}
+  .star-chip{
+    border:1px solid var(--line); border-radius:999px; padding:0.55rem 1.2rem;
+    font-family:'Barlow Condensed'; font-weight:600; letter-spacing:0.03em; font-size:0.95rem;
+    background:linear-gradient(180deg, rgba(30,158,99,0.08), transparent);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line); padding:2.4rem 5%; text-align:center;
+    font-family:'Barlow Condensed'; font-size:0.82rem; color:#7b828d; letter-spacing:0.03em;
+  }
+  footer .fbrand{color:var(--chalk); font-family:'Anton'; font-size:1rem; display:block; margin-bottom:0.5rem;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand"><span class="dot"></span>MUNDIAL 26</div>
+  <div class="navlinks">
+    <a href="#sedes">Sedes</a>
+    <a href="#formato">Formato</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#estrellas">Estrellas</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">11 junio — 19 julio, 2026</div>
+    <h1>MUNDIAL <span>2026</span></h1>
+    <div class="hero-sub">
+      <span class="flagpill"><span class="swatch sw-mx"></span>México</span>
+      <span class="flagpill"><span class="swatch sw-us"></span>Estados Unidos</span>
+      <span class="flagpill"><span class="swatch sw-ca"></span>Canadá</span>
+      <span>— la primera Copa del Mundo organizada por tres países.</span>
+    </div>
+
+    <div class="hero-meta">
+      <div class="meta-tile"><span class="num">48</span><span class="lbl">Selecciones</span></div>
+      <div class="meta-tile"><span class="num">104</span><span class="lbl">Partidos</span></div>
+      <div class="meta-tile"><span class="num">16</span><span class="lbl">Ciudades sede</span></div>
+      <div class="meta-tile"><span class="num">39</span><span class="lbl">Días de torneo</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker-wrap" aria-label="Resultados recientes de la fase de grupos">
+  <div class="ticker-track">
+    <span class="tick"><b>México 2-0 Sudáfrica</b><span class="grp">GRUPO A</span></span>
+    <span class="tick"><b>Corea del Sur 2-1 República Checa</b><span class="grp">GRUPO A</span></span>
+    <span class="tick"><b>Canadá 1-1 Bosnia y Herzegovina</b><span class="grp">GRUPO B</span></span>
+    <span class="tick"><b>Estados Unidos 4-1 Paraguay</b><span class="grp">GRUPO D</span></span>
+    <span class="tick"><b>Alemania 7-1 Curazao</b><span class="grp">GRUPO E</span></span>
+    <span class="tick"><b>Países Bajos 2-2 Japón</b><span class="grp">GRUPO F</span></span>
+    <span class="tick"><b>Brasil 1-1 Marruecos</b><span class="grp">GRUPO C</span></span>
+    <!-- duplicado para el loop continuo -->
+    <span class="tick"><b>México 2-0 Sudáfrica</b><span class="grp">GRUPO A</span></span>
+    <span class="tick"><b>Corea del Sur 2-1 República Checa</b><span class="grp">GRUPO A</span></span>
+    <span class="tick"><b>Canadá 1-1 Bosnia y Herzegovina</b><span class="grp">GRUPO B</span></span>
+    <span class="tick"><b>Estados Unidos 4-1 Paraguay</b><span class="grp">GRUPO D</span></span>
+    <span class="tick"><b>Alemania 7-1 Curazao</b><span class="grp">GRUPO E</span></span>
+    <span class="tick"><b>Países Bajos 2-2 Japón</b><span class="grp">GRUPO F</span></span>
+    <span class="tick"><b>Brasil 1-1 Marruecos</b><span class="grp">GRUPO C</span></span>
+  </div>
+</div>
+
+<section id="sedes">
+  <div class="section-head">
+    <div class="eyebrow">Sedes</div>
+    <h2>Un mundial, tres países</h2>
+    <p>Las 16 ciudades anfitrionas reparten los 104 partidos entre Norteamérica: 11 en Estados Unidos, 3 en México y 2 en Canadá. El Estadio Azteca se convierte en el primero del mundo en inaugurar tres Copas del Mundo distintas (1970, 1986 y 2026).</p>
+  </div>
+
+  <div class="country-block">
+    <div class="country-title"><span class="swatch sw-mx" style="width:14px;height:14px;"></span>México — 3 sedes</div>
+    <div class="city-grid">
+      <div class="city-card"><div class="city">Ciudad de México</div><span class="tag">Estadio Azteca / Banorte</span></div>
+      <div class="city-card"><div class="city">Guadalajara</div><span class="tag">Estadio Akron</span></div>
+      <div class="city-card"><div class="city">Monterrey</div><span class="tag">Estadio BBVA</span></div>
+    </div>
+  </div>
+
+  <div class="country-block">
+    <div class="country-title"><span class="swatch sw-ca" style="width:14px;height:14px;"></span>Canadá — 2 sedes</div>
+    <div class="city-grid">
+      <div class="city-card"><div class="city">Toronto</div><span class="tag">BMO Field</span></div>
+      <div class="city-card"><div class="city">Vancouver</div><span class="tag">BC Place</span></div>
+    </div>
+  </div>
+
+  <div class="country-block">
+    <div class="country-title"><span class="swatch sw-us" style="width:14px;height:14px;"></span>Estados Unidos — 11 sedes</div>
+    <div class="city-grid">
+      <div class="city-card"><div class="city">Nueva York / Nueva Jersey</div><span class="tag">MetLife Stadium — Final</span></div>
+      <div class="city-card"><div class="city">Los Ángeles</div><span class="tag">SoFi Stadium</span></div>
+      <div class="city-card"><div class="city">Dallas</div><span class="tag">AT&T Stadium</span></div>
+      <div class="city-card"><div class="city">Atlanta</div><span class="tag">Mercedes-Benz Stadium</span></div>
+      <div class="city-card"><div class="city">Houston</div><span class="tag">NRG Stadium</span></div>
+      <div class="city-card"><div class="city">Miami</div><span class="tag">Hard Rock Stadium</span></div>
+      <div class="city-card"><div class="city">Seattle</div><span class="tag">Lumen Field</span></div>
+      <div class="city-card"><div class="city">San Francisco (Bahía)</div><span class="tag">Levi's Stadium</span></div>
+      <div class="city-card"><div class="city">Kansas City</div><span class="tag">Arrowhead Stadium</span></div>
+      <div class="city-card"><div class="city">Boston</div><span class="tag">Gillette Stadium</span></div>
+      <div class="city-card"><div class="city">Filadelfia</div><span class="tag">Lincoln Financial Field</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="formato">
+  <div class="section-head">
+    <div class="eyebrow">Formato</div>
+    <h2>48 selecciones, un camino más largo</h2>
+    <p>Por primera vez el torneo crece de 32 a 48 equipos, repartidos en 12 grupos de cuatro. Eso añade una ronda inédita: los dieciseisavos de final. El campeón deberá ganar ocho partidos en total para levantar el trofeo, uno más que en cualquier edición anterior.</p>
+  </div>
+
+  <div class="format-flow">
+    <div class="fstep">
+      <div class="fnum">PASO 1</div>
+      <h3>12 grupos</h3>
+      <p>48 selecciones divididas en 12 grupos de 4. Cada equipo juega 3 partidos de fase de grupos.</p>
+    </div>
+    <div class="fstep">
+      <div class="fnum">PASO 2</div>
+      <h3>1° y 2°</h3>
+      <p>Los dos mejores de cada grupo avanzan directo: 24 selecciones clasificadas.</p>
+    </div>
+    <div class="fstep">
+      <div class="fnum">PASO 3</div>
+      <h3>8 mejores 3°</h3>
+      <p>Se suman los ocho mejores terceros lugares entre los 12 grupos: 32 en total.</p>
+    </div>
+    <div class="fstep new">
+      <div class="fnum">PASO 4</div>
+      <h3>16avos</h3>
+      <p>Ronda eliminatoria completamente nueva para acomodar a las 32 selecciones clasificadas.</p>
+    </div>
+    <div class="fstep">
+      <div class="fnum">PASO 5</div>
+      <h3>Rumbo a la final</h3>
+      <p>8vos → 4tos → semis → final, el 19 de julio en el MetLife Stadium de Nueva Jersey.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="resultados">
+  <div class="section-head">
+    <div class="eyebrow">Fase de grupos</div>
+    <h2>Cómo empezó el torneo</h2>
+    <p>El partido inaugural se jugó el 11 de junio en el Estadio Azteca. Estos fueron algunos de los resultados que marcaron el arranque de la fase de grupos.</p>
+  </div>
+
+  <div class="results-grid">
+    <div class="match">
+      <div class="grp-tag">Grupo A · Inaugural</div>
+      <div class="teams"><span>México</span><span class="score-num">2–0</span><span>Sudáfrica</span></div>
+      <div class="venue">Estadio Azteca, Ciudad de México</div>
+    </div>
+    <div class="match">
+      <div class="grp-tag">Grupo A</div>
+      <div class="teams"><span>Corea del Sur</span><span class="score-num">2–1</span><span>Rep. Checa</span></div>
+      <div class="venue">Guadalajara</div>
+    </div>
+    <div class="match">
+      <div class="grp-tag">Grupo D</div>
+      <div class="teams"><span>Estados Unidos</span><span class="score-num">4–1</span><span>Paraguay</span></div>
+      <div class="venue">Estados Unidos</div>
+    </div>
+    <div class="match">
+      <div class="grp-tag">Grupo B</div>
+      <div class="teams"><span>Canadá</span><span class="score-num">1–1</span><span>Bosnia y Herzegovina</span></div>
+      <div class="venue">Toronto</div>
+    </div>
+    <div class="match">
+      <div class="grp-tag">Grupo E</div>
+      <div class="teams"><span>Alemania</span><span class="score-num">7–1</span><span>Curazao</span></div>
+      <div class="venue">Estados Unidos</div>
+    </div>
+    <div class="match">
+      <div class="grp-tag">Grupo C</div>
+      <div class="teams"><span>Brasil</span><span class="score-num">1–1</span><span>Marruecos</span></div>
+      <div class="venue">Estados Unidos</div>
+    </div>
+  </div>
+
+  <p class="note">El torneo avanza hacia su fase eliminatoria. Consulta la app oficial de la FIFA o el sitio de la competición para el calendario y resultados actualizados al día.</p>
+</section>
+
+<div class="divider"></div>
+
+<section id="estrellas">
+  <div class="section-head">
+    <div class="eyebrow">A seguir</div>
+    <h2>Las estrellas del torneo</h2>
+    <p>De campeones defensores a debutantes en busca de un lugar en la historia, el Mundial 2026 reúne a algunas de las figuras más seguidas del fútbol mundial.</p>
+  </div>
+  <div class="stars-row">
+    <span class="star-chip">Lionel Messi — Argentina</span>
+    <span class="star-chip">Kylian Mbappé — Francia</span>
+    <span class="star-chip">Lamine Yamal — España</span>
+    <span class="star-chip">Erling Haaland — Noruega</span>
+    <span class="star-chip">Cristiano Ronaldo — Portugal</span>
+    <span class="star-chip">Sadio Mané — Senegal</span>
+  </div>
+</section>
+
+<footer>
+  <span class="fbrand">MUNDIAL 2026</span>
+  Página informativa no oficial · Canadá — México — Estados Unidos · 11 de junio al 19 de julio de 2026
+</footer>
+
+</body>
+</html>
